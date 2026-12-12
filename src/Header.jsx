@@ -1,23 +1,42 @@
-import {Link} from "react-router-dom"
+import { Link, NavLink } from 'react-router-dom'
+import { useAuth } from './useAuth'
+
 function Header() {
-  let dlmode=()=>{
-    document.body.classList.toggle('dl')
-  }
+  const { user, signOut } = useAuth()
+
   return (
-    <>
-    <header  style={{display:"flex",justifyContent:"space-around"}}   >
-      <img  height={40}  width={75}   src="https://zerodha.com/static/images/logo.svg" alt="" />
-      <nav style={{display:"flex",gap:"30px",alignItems:"center"}}  >
-        <Link to={'/register'}  > <a href="">Signup</a></Link>
-        <Link to={'/about'} ><a href="">About</a></Link>
-        <Link to={'/products'}  ><a href="">Products</a></Link>
-        <Link to={'/pricing'} ><a href="">Pricing</a></Link>
-        <Link to={'/support'}><a href="">Support</a></Link>
-      </nav>
-      <button onClick={dlmode}   style={{borderRadius:"50%"}}>D/L </button>
+    <header className="site-header">
+      <div className="header-inner">
+        <Link className="brand" to="/" aria-label="Goodfinds home">
+          <span className="brand-mark" aria-hidden="true">g</span>
+          <span>goodfinds<span className="brand-period">.</span></span>
+        </Link>
+        <nav className="main-nav" aria-label="Main navigation">
+          <NavLink to="/products">Shop</NavLink>
+          <NavLink to="/about">Our story</NavLink>
+        </nav>
+        <div className="header-actions">
+          {user ? (
+            <>
+              <span className="account-label">
+                <span className="account-dot" />
+                {user.role}
+              </span>
+              <button className="button button-outline button-small" onClick={signOut}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link className="sign-in-link" to="/support">Sign in</Link>
+              <Link className="button button-dark button-small" to="/register">
+                Create account
+              </Link>
+            </>
+          )}
+        </div>
+      </div>
     </header>
-   
-    </>
   )
 }
 
